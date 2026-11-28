@@ -26,7 +26,7 @@ export const DEMO_EXAMPLES: ArtifactPreview[] = [
 		periodAr: 'الدولة الحديثة',
 		material: 'Blue faience',
 		materialAr: 'الفيانس الأزرق',
-		image: 'https://images.metmuseum.org/CRDImages/eg/web-large/DP323879.jpg',
+		image: 'https://images.metmuseum.org/CRDImages/eg/web-large/DT539.jpg',
 		alt: 'Sphinx of Amenhotep III, possibly from a Model of a Temple',
 		metUrl: 'https://www.metmuseum.org/art/collection/search/544498'
 	},
@@ -40,7 +40,7 @@ export const DEMO_EXAMPLES: ArtifactPreview[] = [
 		periodAr: 'الدولة الحديثة',
 		material: 'Indurated limestone',
 		materialAr: 'الحجر الجيري الصلب',
-		image: 'https://images.metmuseum.org/CRDImages/eg/web-large/DP240872.jpg',
+		image: 'https://images.metmuseum.org/CRDImages/eg/web-large/DP-24215-002.jpg',
 		alt: 'Seated Statue of Hatshepsut',
 		metUrl: 'https://www.metmuseum.org/art/collection/search/544450'
 	}
