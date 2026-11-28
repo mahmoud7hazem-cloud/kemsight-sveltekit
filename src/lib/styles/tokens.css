@@ -1,0 +1,53 @@
+/* KemSight · Horus Identity — Full color design tokens */
+:root {
+	--color-header: #143f3c;
+	--color-primary: #1c5953;
+	--color-primary-hover: #174944;
+	--color-gold: #bc9758;
+	--color-canvas: #f7f2e9;
+	--color-surface: #fffcf5;
+	--color-sand: #ebdfc8;
+	--color-ink: #173f3b;
+	--color-muted: #62675b;
+	--color-line: #d9ccb4;
+	--color-border: #8a795c;
+
+	--font-sans: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		sans-serif;
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 10px;
+	--max-width: 1198px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--color-canvas);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
