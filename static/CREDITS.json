@@ -1,0 +1,58 @@
+[
+  {
+    "key": "sphinx",
+    "title": "Sphinx of Amenhotep III, possibly from a Model of a Temple",
+    "medium": "Faience, remains of a travertine (Egyptian alabaster) tenon",
+    "date": "ca. 1386–1347 BCE",
+    "url": "https://www.metmuseum.org/art/collection/search/544498",
+    "photo": "objects/sphinx.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)"
+  },
+  {
+    "key": "cat",
+    "title": "Cat Statuette intended to contain a mummified cat",
+    "medium": "Leaded bronze",
+    "date": "332–30 BCE",
+    "url": "https://www.metmuseum.org/art/collection/search/544118",
+    "photo": "objects/cat.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)"
+  },
+  {
+    "key": "hippopotamus",
+    "title": "Hippopotamus (\"William\")",
+    "medium": "Faience",
+    "date": "ca. 1961–1878 B.C.",
+    "url": "https://www.metmuseum.org/art/collection/search/544227",
+    "photo": "objects/hippopotamus.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)"
+  },
+  {
+    "key": "scarab",
+    "title": "Scarab Inscribed for an Official",
+    "medium": "Brown glazed steatite",
+    "date": "ca. 1760–1670 B.C.",
+    "url": "https://www.metmuseum.org/art/collection/search/556208",
+    "photo": "objects/scarab.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)"
+  },
+  {
+    "key": "pectoral",
+    "title": "Pectoral with scarab",
+    "medium": "Faience",
+    "date": "ca. 1080–525 BCE",
+    "url": "https://www.metmuseum.org/art/collection/search/553234",
+    "photo": "objects/pectoral.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)"
+  },
+  {
+    "key": "hatshepsut",
+    "title": "Seated Statue of Hatshepsut",
+    "medium": "Indurated limestone, paint",
+    "date": "ca. 1473–1458 BCE",
+    "url": "https://www.metmuseum.org/art/collection/search/544450",
+    "photo": "objects/hatshepsut.jpg",
+    "credit": "The Metropolitan Museum of Art · Open Access (CC0)",
+    "displayTitle": "Pharaoh Hatshepsut",
+    "arabicTitle": "الفرعون حتشبسوت"
+  }
+]

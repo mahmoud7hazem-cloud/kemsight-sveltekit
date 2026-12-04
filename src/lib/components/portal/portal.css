@@ -1,0 +1,181 @@
+/* KemSight · Shared Portal Styles (Account, Collections, Admin, Project Pages) */
+
+.portal-panel {
+	inline-size: 100%;
+	max-inline-size: 48rem;
+	padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+}
+
+.portal-form {
+	display: grid;
+	gap: var(--ks-space-4);
+}
+
+.portal-two,
+.portal-metrics {
+	display: grid;
+	gap: var(--ks-space-4);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portal-fact-list {
+	display: grid;
+	gap: var(--ks-space-4);
+	margin: 0;
+}
+
+.portal-fact-list > div {
+	display: grid;
+	gap: var(--ks-space-1);
+	padding-block-end: var(--ks-space-3);
+	border-block-end: 1px solid var(--ks-line);
+}
+
+.portal-fact-list > div:last-child {
+	padding-block-end: 0;
+	border-block-end: 0;
+}
+
+.portal-fact-list dt {
+	color: var(--ks-muted);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.portal-fact-list dd {
+	margin: 0;
+	font-size: 1.0625rem;
+	overflow-wrap: anywhere;
+}
+
+.portal-table-wrapper {
+	overflow: auto;
+	border: 1px solid var(--ks-line);
+	border-radius: var(--ks-radius-md);
+	background: var(--ks-surface);
+}
+
+.portal-table {
+	inline-size: 100%;
+	border-collapse: collapse;
+	min-inline-size: 35rem;
+}
+
+.portal-table th,
+.portal-table td {
+	padding: 0.75rem 0.85rem;
+	text-align: start;
+	border-block-end: 1px solid var(--ks-line);
+	vertical-align: middle;
+}
+
+.portal-table tbody tr:last-child td {
+	border-block-end: 0;
+}
+
+.portal-table th {
+	background: var(--ks-sand);
+	font-weight: 600;
+	color: var(--ks-ink);
+}
+
+.portal-table td {
+	overflow-wrap: anywhere;
+}
+
+.portal-table .actions {
+	gap: 0.45rem;
+}
+
+.portal-media {
+	display: block;
+	object-fit: contain;
+	inline-size: 100%;
+	max-block-size: 22rem;
+	background: var(--ks-sand);
+	border: 1px solid var(--ks-line);
+	border-radius: var(--ks-radius-sm);
+}
+
+.portal-cards-grid {
+	display: grid;
+	gap: var(--ks-space-6);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.portal-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ks-space-3);
+	padding: var(--ks-space-4);
+	background: var(--ks-surface);
+	border: 1px solid var(--ks-line);
+	border-radius: var(--ks-radius-md);
+}
+
+.portal-card-copy {
+	display: grid;
+	gap: var(--ks-space-2);
+	margin-block-end: auto;
+}
+
+.portal-card-copy h2 {
+	font-size: 1.2rem;
+	line-height: 1.35;
+}
+
+.portal-chat-log {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+.portal-chat-log li {
+	max-inline-size: 90%;
+	padding: 0.85rem 1rem;
+	border-radius: var(--ks-radius-sm);
+	background: var(--ks-sand);
+	display: grid;
+	gap: var(--ks-space-2);
+}
+
+.portal-chat-log li[data-speaker='user'] {
+	justify-self: end;
+	background: var(--ks-primary);
+	color: var(--ks-surface);
+}
+
+.portal-chat-log li[data-speaker='user'] a {
+	color: var(--ks-on-dark-gold);
+}
+
+.portal-chat-sources {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ks-space-3);
+	font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+	.portal-cards-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 650px) {
+	.portal-two {
+		grid-template-columns: 1fr;
+	}
+
+	.portal-cards-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 370px) {
+	.portal-metrics {
+		grid-template-columns: 1fr;
+	}
+}

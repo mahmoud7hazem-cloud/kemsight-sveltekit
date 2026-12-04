@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">KemSight — History, Revealed</title>
+  <desc id="desc">Eye emblem framed by four corner marks, with the KemSight wordmark and tagline.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 76V44h43M261 76V44h-43M39 196v32h43M261 196v32h-43" stroke="#B78B4B" stroke-width="17"/>
+    <path d="M40 126c31-2 55-49 110-49s79 47 110 49M40 126c31 2 55 49 110 49s79-47 110-49" stroke="#0F1113" stroke-width="19"/>
+    <path d="M95 106c14-11 32-17 55-17 23 0 41 6 55 17M126 157c7 9 15 14 24 14" stroke="#0F1113" stroke-width="13"/>
+    <circle cx="150" cy="126" r="29" stroke="#0F1113" stroke-width="14"/>
+    <circle cx="150" cy="126" r="9" fill="#B78B4B"/>
+    <path d="m218 170 15-15" stroke="#B78B4B" stroke-width="16"/>
+  </g>
+  <text x="320" y="166" font-family="Inter, Arial, sans-serif" font-size="94" font-weight="650" letter-spacing="-4"><tspan fill="#0F1113">Kem</tspan><tspan fill="#B78B4B">Sight</tspan></text>
+  <text x="525" y="220" text-anchor="middle" fill="#0F1113" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="4">HISTORY, REVEALED</text>
+</svg>
+
+

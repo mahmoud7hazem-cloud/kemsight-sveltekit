@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-labelledby="title">
+  <title id="title">KemSight eye emblem</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 65V48h25M208 65V48h-25M48 191v17h25M208 191v17h-25" stroke="#B78B4B" stroke-width="13"/>
+    <path d="M48 128c24-2 43-38 80-38s56 36 80 38M48 128c24 2 43 38 80 38s56-36 80-38" stroke="#0F1113" stroke-width="15"/>
+    <path d="M87 112c9-9 24-15 41-15 17 0 32 6 41 15M104 145c7 8 15 12 24 12" stroke="#0F1113" stroke-width="11"/>
+    <circle cx="128" cy="128" r="25" stroke="#0F1113" stroke-width="12"/>
+    <circle cx="128" cy="128" r="8" fill="#B78B4B"/>
+    <path d="m177 158 13-13" stroke="#B78B4B" stroke-width="14"/>
+  </g>
+</svg>

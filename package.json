@@ -1,0 +1,44 @@
+{
+	"name": "kemsight",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.ts",
+		"#lib/api": "./src/lib/api/index.ts",
+		"#lib/stores": "./src/lib/stores/index.ts",
+		"#lib/i18n": "./src/lib/i18n/index.ts",
+		"#lib/paths": "./src/lib/paths.ts",
+		"#lib/components/ui": "./src/lib/components/ui/index.ts",
+		"#lib/components/layout": "./src/lib/components/layout/index.ts",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test:unit": "vitest run",
+		"test:e2e": "playwright test"
+	},
+	"dependencies": {
+		"three": "^0.175.0",
+		"zod": "^3.24.2"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.10.2",
+		"@playwright/test": "^1.51.0",
+		"@sveltejs/adapter-auto": "^8.0.1",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/three": "^0.175.0",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^4.1.0"
+	}
+}

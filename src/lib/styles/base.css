@@ -1,0 +1,253 @@
+/* KemSight · Horus Identity — Base Styles & Shared Layout Primitives */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: var(--ks-space-6);
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--ks-canvas);
+	color: var(--ks-ink);
+	font-family: var(--ks-font-sans);
+	font-size: 1rem;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+[dir='rtl'] {
+	font-family: var(--ks-font-arabic);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--ks-font-serif);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+	margin: 0;
+	text-wrap: balance;
+}
+
+[dir='rtl'] :is(h1, h2, h3) {
+	font-family: var(--ks-font-arabic);
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.45;
+}
+
+p {
+	margin: 0;
+	line-height: 1.65;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button,
+a,
+input,
+select,
+summary {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: default;
+}
+
+a {
+	color: var(--ks-primary);
+	text-underline-offset: 0.25em;
+}
+
+/* Visible accessible focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--ks-ink);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--ks-surface);
+}
+
+/* Skip link */
+.skip-link {
+	position: fixed;
+	inset-block-start: -100px;
+	inset-inline-start: var(--ks-space-4);
+	z-index: 100;
+	padding: var(--ks-space-4);
+	background: var(--ks-surface);
+	color: var(--ks-ink);
+	border: 2px solid var(--ks-gold);
+	border-radius: var(--ks-radius-sm);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	inset-block-start: var(--ks-space-4);
+}
+
+.skip-link:not(:focus) {
+	clip-path: inset(50%);
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	padding: 0;
+	white-space: nowrap;
+}
+
+/* Shared Typography & Layout Primitives */
+.eyebrow {
+	font-size: 0.75rem;
+	line-height: 1.5;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-weight: 600;
+	color: var(--ks-gold-deep);
+}
+
+[dir='rtl'] .eyebrow {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.lead {
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	color: var(--ks-muted);
+}
+
+.muted {
+	color: var(--ks-muted);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ks-space-6);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ks-space-3);
+}
+
+.panel {
+	background: var(--ks-surface);
+	border: 1px solid var(--ks-line);
+	border-radius: var(--ks-radius-md);
+	padding: var(--ks-space-6);
+}
+
+.narrow {
+	max-inline-size: 40rem;
+	margin-inline: auto;
+}
+
+/* Main container */
+.main {
+	max-inline-size: var(--ks-max-width);
+	margin-inline: auto;
+	padding-block: var(--ks-space-10) var(--ks-space-16);
+	padding-inline: var(--ks-space-8);
+	min-block-size: 70vh;
+	outline: none;
+}
+
+.main:focus {
+	outline: none;
+}
+
+/* Touch targets & shared form controls */
+.ks-control,
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 48px;
+	min-inline-size: 48px;
+	padding-block: var(--ks-space-3);
+	padding-inline: var(--ks-space-6);
+	border: 1px solid var(--ks-primary);
+	border-radius: var(--ks-radius-sm);
+	background: var(--ks-primary);
+	color: var(--ks-surface);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.button:hover:not(:disabled) {
+	background: var(--ks-primary-hover);
+	border-color: var(--ks-primary-hover);
+}
+
+.button.secondary {
+	background: transparent;
+	color: var(--ks-primary);
+	border-color: var(--ks-border);
+}
+
+.button.secondary:hover:not(:disabled) {
+	background: var(--ks-sand);
+}
+
+.button:disabled {
+	background: #e2e5de;
+	color: #4b554f;
+	border-color: #cdd2ca;
+}
+
+.portal-glyph {
+	font-family: var(--ks-font-glyph);
+	font-size: 4.5rem;
+	line-height: 1;
+}
+
+@media (max-width: 767px) {
+	.main {
+		padding-block: var(--ks-space-6) var(--ks-space-12);
+		padding-inline: var(--ks-space-4);
+	}
+
+	.panel {
+		padding: var(--ks-space-4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

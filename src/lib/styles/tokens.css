@@ -1,0 +1,102 @@
+/* KemSight · Horus Identity — Full Color Design Tokens & Self-Hosted Fonts */
+
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/Inter.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Noto Sans Arabic';
+	src: url('/fonts/NotoSansArabic.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'KemSight Hieroglyphs';
+	src: url('/fonts/NotoEgyptianHieroglyphs-G1.woff2') format('woff2');
+	font-display: swap;
+	unicode-range: U+1313F;
+}
+
+:root {
+	/* Horus Brand & Surface Tokens */
+	--ks-header: #143f3c;
+	--ks-primary: #1c5953;
+	--ks-primary-hover: #246b64;
+	--ks-gold: #bc9758;
+	--ks-gold-deep: #79602d;
+	--ks-canvas: #f7f2e9;
+	--ks-surface: #fffcf5;
+	--ks-sand: #ebdfc8;
+	--ks-photo-mat: #e9e1d2;
+	--ks-overlay: #102f2d;
+
+	/* Ink & Border Tokens */
+	--ks-ink: #173f3b;
+	--ks-muted: #56625b;
+	--ks-on-dark: #f8efde;
+	--ks-on-dark-muted: #cfdbcf;
+	--ks-on-dark-gold: #dfc58f;
+	--ks-line: #d9ccb4;
+	--ks-border: #8a795c;
+
+	/* Semantic Status Tokens */
+	--ks-error: #9c3434;
+	--ks-error-bg: #faeeee;
+	--ks-warning: #795526;
+	--ks-warning-bg: #f5ead5;
+	--ks-success: #2f654d;
+	--ks-success-bg: #edf5ef;
+	--ks-info: #175650;
+	--ks-info-bg: #e9efeb;
+
+	/* Typography */
+	--ks-font-sans: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont,
+		'Segoe UI', sans-serif;
+	--ks-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	--ks-font-arabic: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+	--ks-font-glyph: 'KemSight Hieroglyphs', sans-serif;
+
+	/* Spacing Scale */
+	--ks-space-1: 4px;
+	--ks-space-2: 8px;
+	--ks-space-3: 12px;
+	--ks-space-4: 16px;
+	--ks-space-6: 24px;
+	--ks-space-8: 32px;
+	--ks-space-10: 40px;
+	--ks-space-12: 48px;
+	--ks-space-16: 64px;
+	--ks-space-24: 96px;
+
+	/* Radii & Elevation */
+	--ks-radius-sm: 4px;
+	--ks-radius-md: 6px;
+	--ks-radius-lg: 10px;
+	--ks-radius-modal: 12px;
+	--ks-shadow-card: 0 12px 30px #102f2d1a;
+	--ks-shadow-modal: 0 18px 42px #102f2d4d;
+	--ks-max-width: 1320px;
+
+	/* Backwards-compatible aliases */
+	--color-header: var(--ks-header);
+	--color-primary: var(--ks-primary);
+	--color-primary-hover: var(--ks-primary-hover);
+	--color-gold: var(--ks-gold);
+	--color-canvas: var(--ks-canvas);
+	--color-surface: var(--ks-surface);
+	--color-sand: var(--ks-sand);
+	--color-ink: var(--ks-ink);
+	--color-muted: var(--ks-muted);
+	--color-line: var(--ks-line);
+	--color-border: var(--ks-border);
+	--font-sans: var(--ks-font-sans);
+	--radius-sm: var(--ks-radius-sm);
+	--radius-md: var(--ks-radius-md);
+	--radius-lg: var(--ks-radius-lg);
+}
