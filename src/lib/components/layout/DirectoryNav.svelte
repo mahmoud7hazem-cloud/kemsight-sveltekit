@@ -46,7 +46,7 @@
 			},
 			{
 				label: dict.account,
-				paths: ['login', 'register', 'guest', 'profile', 'history', 'admin']
+				paths: ['login', 'register', 'guest', 'profile', 'history']
 			},
 			{
 				label: dict.brandName,
