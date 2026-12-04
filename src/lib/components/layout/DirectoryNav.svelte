@@ -133,6 +133,7 @@
 
 	.ks-directory.is-header .eyebrow {
 		color: #7c5e22;
+		padding-inline: 0.625rem;
 		padding-block-end: var(--ks-space-2);
 		margin-block-end: var(--ks-space-2);
 		border-block-end: 1px solid var(--ks-line);
@@ -150,9 +151,9 @@
 	}
 
 	.ks-directory.is-header a {
+		inline-size: 100%;
 		min-block-size: 40px;
 		padding: 0.45rem 0.625rem;
-		margin-inline: -0.625rem;
 		border-radius: var(--ks-radius-sm);
 		color: var(--ks-ink);
 		font-size: 0.9375rem;
