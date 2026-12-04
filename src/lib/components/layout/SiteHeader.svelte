@@ -302,11 +302,15 @@
 	.ks-menu-popover {
 		position: absolute;
 		z-index: 30;
-		inset-block-start: calc(100% - 4px);
+		inset-block-start: calc(100% + 8px);
 		inset-inline-end: var(--ks-space-8);
-		inline-size: min(35rem, calc(100% - 2.5rem));
-		max-block-size: min(72dvh, 30rem);
-		overflow: auto;
+		inline-size: min(40rem, calc(100vw - 2rem));
+		max-block-size: calc(100dvh - 6rem);
+		overflow-y: auto;
+		border-radius: var(--ks-radius-lg);
+		box-shadow:
+			0 20px 44px rgba(16, 47, 45, 0.26),
+			0 4px 12px rgba(16, 47, 45, 0.14);
 	}
 
 	.ks-site-header :is(a, button, summary):focus-visible {

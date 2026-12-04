@@ -13,12 +13,43 @@
 
 	let { locale }: Props = $props();
 
+	const AUTH_PROMPT_KEY = 'kemsight.authPromptSeen';
+
 	let dict = $derived(getDictionary(locale));
 	let modeParam = $derived(page.url.searchParams.get('auth'));
+	let autoPrompt = $state(false);
 	let mode = $derived<'login' | 'register' | null>(
-		modeParam === 'register' ? 'register' : modeParam === 'login' ? 'login' : null
+		modeParam === 'register'
+			? 'register'
+			: modeParam === 'login'
+				? 'login'
+				: autoPrompt && !sessionStore.session
+					? 'login'
+					: null
 	);
 	let open = $derived(mode !== null);
+
+	function markPromptSeen() {
+		autoPrompt = false;
+		if (typeof window === 'undefined') return;
+		try {
+			window.sessionStorage.setItem(AUTH_PROMPT_KEY, '1');
+		} catch {
+			// Ignore sessionStorage restrictions.
+		}
+	}
+
+	$effect(() => {
+		if (typeof window === 'undefined') return;
+		if (sessionStore.session || modeParam || page.url.pathname.endsWith('/guest')) return;
+		try {
+			if (window.sessionStorage.getItem(AUTH_PROMPT_KEY) !== '1') {
+				autoPrompt = true;
+			}
+		} catch {
+			autoPrompt = true;
+		}
+	});
 
 	let fullName = $state('');
 	let email = $state('');
@@ -51,7 +82,10 @@
 		abortController?.abort();
 		abortController = null;
 		busy = false;
-		void goto(buildAuthUrl(undefined), { replace: true, reset: false });
+		markPromptSeen();
+		if (modeParam) {
+			void goto(buildAuthUrl(undefined), { replace: true, reset: false });
+		}
 	}
 
 	async function handleSubmit(event: SubmitEvent) {
@@ -88,6 +122,7 @@
 			} else {
 				await sessionStore.login({ email: cleanEmail, password }, controller.signal);
 				if (controller.signal.aborted) return;
+				markPromptSeen();
 				const redirectParam = page.url.searchParams.get('redirect');
 				const safeRedirect =
 					redirectParam && /^\/(en|ar)\/(profile|admin)(?:[/?]|$)/.test(redirectParam)
@@ -114,6 +149,7 @@
 	}
 
 	async function continueAsGuest() {
+		markPromptSeen();
 		await sessionStore.logout();
 		await goto(appPath(`/${locale}/guest`), { replace: true });
 	}

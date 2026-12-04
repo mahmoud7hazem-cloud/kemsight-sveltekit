@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { features } from '#lib/config/features.ts';
 	import PharaohGuide from '#lib/components/guide/PharaohGuide.svelte';
 	import {
 		AuthDialog,
@@ -33,8 +34,9 @@
 	let section = $derived(relativePath.split('/')[2] ?? '');
 
 	let showGuide = $derived(
-		isHome ||
-			['gallery', 'explore', 'identify', 'results', 'artifacts'].includes(section)
+		features.botAnkhAmonGuide &&
+			(isHome ||
+				['gallery', 'explore', 'identify', 'results', 'artifacts'].includes(section))
 	);
 
 	let pageTitle = $derived.by(() => {

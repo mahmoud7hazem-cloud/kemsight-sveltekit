@@ -21,7 +21,7 @@ export const ar: TranslationDictionary = {
 	favorites: 'القطع المحفوظة',
 	history: 'سجل التعرّف',
 	hieroglyphs: 'التعرّف على الهيروغليفية',
-	chat: 'اسأل كيمي',
+	chat: 'اسأل بوت عنخ آمون',
 	account: 'الحساب',
 	login: 'تسجيل الدخول',
 	register: 'إنشاء حساب',
@@ -267,7 +267,7 @@ export const ar: TranslationDictionary = {
 	vulture: 'العقاب المصري · الألف المصرية القديمة',
 	source: 'المصدر',
 	noConversation: 'اختر سؤالًا توضيحيًا أو ابدأ محادثة.',
-	chatLead: 'جرّب محادثة مع كيمي من خلال أمثلة معدّة مسبقًا.',
+	chatLead: 'جرّب محادثة مع بوت عنخ آمون من خلال أمثلة معدّة مسبقًا.',
 	chatOffline:
 		'الإجابات المباشرة بانتظار خدمة الذكاء الاصطناعي. اختر سؤالًا توضيحيًا لعرض إجابة معدّة مسبقًا.',
 	chatPrompt: 'رسالتك',

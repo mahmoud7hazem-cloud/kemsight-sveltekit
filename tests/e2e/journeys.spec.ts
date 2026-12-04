@@ -18,6 +18,29 @@ test.describe('KemSight Core E2E Journeys', () => {
 
 		await page.goto('/en', { waitUntil: 'networkidle' });
 		await expect(page.locator('.ks-demo-bar')).toHaveCount(0);
+
+		// Sign-in dialog auto-opens on first site visit
+		const firstVisitAuth = page.locator('dialog.ks-auth-dialog[open]');
+		await expect(firstVisitAuth).toBeVisible();
+		await expect(firstVisitAuth.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+		await checkAccessibility(page, 'auto sign-in modal');
+		await firstVisitAuth.getByRole('button', { name: 'Close account dialog' }).click();
+		await expect(firstVisitAuth).toBeHidden();
+
+		// Menu popover shows polished directory with future features hidden
+		await page.locator('header.ks-site-header details summary').click();
+		const menuDirectory = page.locator('#site-directory');
+		await expect(menuDirectory).toBeVisible();
+		await expect(menuDirectory.getByRole('link', { name: /Ask Bot Ankh Amon|Ask Kemi/i })).toHaveCount(0);
+		await expect(menuDirectory.getByRole('link', { name: /Hieroglyph recognition/i })).toHaveCount(0);
+		await checkAccessibility(page, 'redesigned menu popover');
+		await page.screenshot({
+			path: screenshotPath('svelte-menu-open-1440.png'),
+			fullPage: false
+		});
+		await page.keyboard.press('Escape');
+		await expect(menuDirectory).toBeHidden();
+
 		await page.locator('input[type="file"]').setInputFiles(TEST_UPLOAD_IMAGE);
 
 		// Review state
@@ -73,6 +96,7 @@ test.describe('KemSight Core E2E Journeys', () => {
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		// Uncertain scenario
@@ -107,6 +131,7 @@ test.describe('KemSight Core E2E Journeys', () => {
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		await page.goto('/en/explore', { waitUntil: 'networkidle' });
@@ -151,6 +176,7 @@ test.describe('KemSight Core E2E Journeys', () => {
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		// Open Register modal
@@ -199,6 +225,7 @@ test.describe('KemSight Core E2E Journeys', () => {
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		await page.goto('/en/admin', { waitUntil: 'networkidle' });
@@ -268,10 +295,11 @@ test.describe('KemSight Core E2E Journeys', () => {
 		monitor.assertClean('Journey 5');
 	});
 
-	test('6. Project & Previews: About, Contact, Privacy, Terms, Hieroglyphs, Ask Kemi Chat, Localized 404', async ({
+	test('6. Project & Previews: About, Contact, Privacy, Terms, Hieroglyphs, Ask Bot Ankh Amon Chat, Localized 404', async ({
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		for (const sub of [
@@ -322,34 +350,15 @@ test.describe('KemSight Core E2E Journeys', () => {
 		monitor.assertClean('Journey 6');
 	});
 
-	test('7. Bot Ankh Amon 3D Guide: Awaken your guide -> panel opens -> Escape closes & restores focus', async ({
+	test('7. Future Phase 2 features: Bot Ankh Amon floating guide dock stays hidden until enabled', async ({
 		page
 	}) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 
 		await page.goto('/en', { waitUntil: 'networkidle' });
-
-		const awakenBtn = page.getByRole('button', { name: 'Awaken your guide' });
-		await expect(awakenBtn).toBeVisible();
-		await awakenBtn.click();
-
-		// Wait for breaking/reveal transition (~2.05s) and panel #kemi-chat to open
-		const panel = page.locator('#kemi-chat');
-		await expect(panel).toBeVisible({ timeout: 15_000 });
-		await checkAccessibility(page, 'guide awake panel open');
-
-		await page.screenshot({
-			path: screenshotPath('svelte-guide-awake-1440.png'),
-			fullPage: false
-		});
-
-		// Press Escape while focus is inside the guide dock
-		await page.keyboard.press('Escape');
-		await expect(panel).toBeHidden();
-
-		// Focus must be restored to the launcher button (.guide-portal)
-		await expect(page.locator('button.guide-portal')).toBeFocused();
+		await expect(page.locator('.guide-dock')).toHaveCount(0);
 
 		monitor.assertClean('Journey 7');
 	});

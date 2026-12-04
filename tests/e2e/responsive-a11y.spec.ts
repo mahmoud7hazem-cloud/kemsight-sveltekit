@@ -86,6 +86,7 @@ const ROUTES: Array<{
 test.describe('Responsive, RTL, Asset, Font, Chunk & Axe WCAG 2.2 AA matrix', () => {
 	test('initial homepage load does not fetch three.js chunks', async ({ page }) => {
 		const monitor = attachRuntimeGuards(page);
+		await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/en', { waitUntil: 'networkidle' });
 		await checkLayoutAndMedia(page, 'en', 1440, 'home initial chunk check');
@@ -104,6 +105,7 @@ test.describe('Responsive, RTL, Asset, Font, Chunk & Axe WCAG 2.2 AA matrix', ()
 	for (const route of ROUTES) {
 		test(`${route.path} (${route.locale}) across 320/390/768/1440`, async ({ page }) => {
 			const monitor = attachRuntimeGuards(page);
+			await page.addInitScript(() => window.sessionStorage.setItem('kemsight.authPromptSeen', '1'));
 
 			for (const width of WIDTHS) {
 				await page.setViewportSize({ width, height: 900 });

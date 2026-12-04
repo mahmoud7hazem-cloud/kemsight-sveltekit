@@ -19,7 +19,7 @@ export const en = {
 	favorites: 'Saved artifacts',
 	history: 'Recognition history',
 	hieroglyphs: 'Hieroglyph recognition',
-	chat: 'Ask Kemi',
+	chat: 'Ask Bot Ankh Amon',
 	account: 'Account',
 	login: 'Sign in',
 	register: 'Create an account',
@@ -276,7 +276,7 @@ export const en = {
 	vulture: 'Egyptian vulture · Egyptological alef',
 	source: 'Source',
 	noConversation: 'Choose an example question or start a conversation.',
-	chatLead: 'Try a conversation with Kemi using prepared examples.',
+	chatLead: 'Try a conversation with Bot Ankh Amon using prepared examples.',
 	chatOffline:
 		'Live answers are awaiting an AI service. Choose an example question to see a prepared response.',
 	chatPrompt: 'Your message',

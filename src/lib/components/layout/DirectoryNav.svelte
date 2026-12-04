@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { Locale } from '#lib/api';
+	import { features } from '#lib/config/features.ts';
 	import { getDictionary } from '#lib/i18n';
 	import { appPath } from '#lib/paths';
 
@@ -33,20 +34,26 @@
 		| 'privacy'
 		| 'terms';
 
-	let groups = $derived<Array<{ label: string; paths: DirectoryPath[] }>>([
-		{
-			label: dict.collection,
-			paths: ['home', 'gallery', 'explore', 'identify', 'favorites', 'hieroglyphs', 'chat']
-		},
-		{
-			label: dict.account,
-			paths: ['login', 'register', 'guest', 'profile', 'history', 'admin']
-		},
-		{
-			label: dict.brandName,
-			paths: ['about', 'contact', 'privacy', 'terms']
-		}
-	]);
+	let groups = $derived.by<Array<{ label: string; paths: DirectoryPath[] }>>(() => {
+		const collectionPaths: DirectoryPath[] = ['home', 'gallery', 'explore', 'identify', 'favorites'];
+		if (features.hieroglyphsNav) collectionPaths.push('hieroglyphs');
+		if (features.askBotAnkhAmonNav) collectionPaths.push('chat');
+
+		return [
+			{
+				label: dict.collection,
+				paths: collectionPaths
+			},
+			{
+				label: dict.account,
+				paths: ['login', 'register', 'guest', 'profile', 'history', 'admin']
+			},
+			{
+				label: dict.brandName,
+				paths: ['about', 'contact', 'privacy', 'terms']
+			}
+		];
+	});
 
 	function buildAuthHref(mode: 'login' | 'register'): string {
 		const params = new URLSearchParams(page.url.search);
@@ -104,23 +111,31 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		align-items: start;
-		gap: 0.75rem 1rem;
-		padding: var(--ks-space-4);
-		background: var(--ks-surface);
+		gap: var(--ks-space-5) var(--ks-space-6);
+		padding: var(--ks-space-6);
+		background: #fdf9f1;
 		color: var(--ks-ink);
 		border: 1px solid var(--ks-gold);
-		border-radius: var(--ks-radius-sm);
-		box-shadow: var(--ks-shadow-card);
+		border-radius: var(--ks-radius-lg);
+		box-shadow: none;
 	}
 
 	.ks-directory-group {
 		list-style: none;
 		padding: 0;
 		margin: 0;
+		min-inline-size: 0;
 	}
 
 	.ks-directory-group li + li {
-		margin-block-start: 0.25rem;
+		margin-block-start: 0.125rem;
+	}
+
+	.ks-directory.is-header .eyebrow {
+		color: #7c5e22;
+		padding-block-end: var(--ks-space-2);
+		margin-block-end: var(--ks-space-2);
+		border-block-end: 1px solid var(--ks-line);
 	}
 
 	.ks-directory a {
@@ -134,8 +149,24 @@
 		overflow-wrap: anywhere;
 	}
 
+	.ks-directory.is-header a {
+		min-block-size: 40px;
+		padding: 0.45rem 0.625rem;
+		margin-inline: -0.625rem;
+		border-radius: var(--ks-radius-sm);
+		color: var(--ks-ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
 	.ks-directory a:hover {
 		color: var(--ks-primary-hover);
+	}
+
+	.ks-directory.is-header a:hover {
+		background: #eee3cd;
+		color: var(--ks-primary);
 	}
 
 	.ks-directory a:focus-visible {
@@ -144,9 +175,17 @@
 		box-shadow: none;
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 640px) {
 		.ks-directory.is-header {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding: var(--ks-space-4);
+			gap: var(--ks-space-4);
+		}
+	}
+
+	@media (max-width: 400px) {
+		.ks-directory.is-header {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>
