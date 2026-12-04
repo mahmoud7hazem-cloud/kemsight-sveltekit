@@ -111,7 +111,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		align-items: start;
-		gap: var(--ks-space-5) var(--ks-space-6);
+		gap: var(--ks-space-4) var(--ks-space-6);
 		padding: var(--ks-space-6);
 		background: #fdf9f1;
 		color: var(--ks-ink);
@@ -151,6 +151,7 @@
 	}
 
 	.ks-directory.is-header a {
+		box-sizing: border-box;
 		inline-size: 100%;
 		min-block-size: 40px;
 		padding: 0.45rem 0.625rem;
@@ -159,6 +160,9 @@
 		font-size: 0.9375rem;
 		font-weight: 500;
 		text-decoration: none;
+		transition:
+			background-color 140ms ease,
+			color 140ms ease;
 	}
 
 	.ks-directory a:hover {
@@ -166,7 +170,7 @@
 	}
 
 	.ks-directory.is-header a:hover {
-		background: #eee3cd;
+		background: rgba(28, 89, 83, 0.09);
 		color: var(--ks-primary);
 	}
 
