@@ -37,6 +37,28 @@
 	let active = true;
 	let validationGeneration = 0;
 	let activeController: AbortController | null = null;
+	let lastResetCount = identifyStore.resetCount;
+
+	$effect(() => {
+		const count = identifyStore.resetCount;
+		if (count === lastResetCount) return;
+		lastResetCount = count;
+		validationGeneration += 1;
+		activeController?.abort();
+		activeController = null;
+		cameraOpen = false;
+		validating = false;
+		loadingSampleKey = null;
+		dragging = false;
+		busy = false;
+		delayed = false;
+		retryAt = 0;
+		error = '';
+		info = '';
+		if (fileInputEl) {
+			fileInputEl.value = '';
+		}
+	});
 
 	function abortable<T>(task: Promise<T>, signal: AbortSignal): Promise<T> {
 		return new Promise((resolve, reject) => {

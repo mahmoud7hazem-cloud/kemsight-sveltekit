@@ -10,6 +10,7 @@ class IdentifyStore {
 	previewUrl = $state<string>('');
 	result = $state<RecognitionResult | null>(null);
 	scenario = $state<Scenario>(getApiScenario());
+	resetCount = $state(0);
 
 	private revokeCurrentPreview(): void {
 		if (this.previewUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
@@ -30,6 +31,11 @@ class IdentifyStore {
 		this.revokeCurrentPreview();
 		this.photo = null;
 		this.result = null;
+	}
+
+	reset(): void {
+		this.clearPhoto();
+		this.resetCount += 1;
 	}
 
 	setResult(next: RecognitionResult | null): void {

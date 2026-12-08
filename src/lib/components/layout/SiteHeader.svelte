@@ -4,7 +4,7 @@
 	import type { Locale } from '#lib/api';
 	import { getDictionary, LOCALE_STORAGE_KEY } from '#lib/i18n';
 	import { appPath, staticAsset } from '#lib/paths';
-	import { sessionStore } from '#lib/stores';
+	import { identifyStore, sessionStore } from '#lib/stores';
 	import DirectoryNav from './DirectoryNav.svelte';
 
 	interface Props {
@@ -82,13 +82,32 @@
 			summaryEl?.focus();
 		}
 	}
+
+	function handleBrandClick(event: MouseEvent) {
+		if (
+			event.defaultPrevented ||
+			event.button !== 0 ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey
+		) {
+			return;
+		}
+		if (disclosureEl) disclosureEl.open = false;
+		identifyStore.reset();
+		if (isHome && !page.url.search && typeof window !== 'undefined') {
+			window.scrollTo(0, 0);
+			document.getElementById('main')?.focus({ preventScroll: true });
+		}
+	}
 </script>
 
 <svelte:window onkeydown={handleMenuKeyDown} />
 
 <header class="ks-site-header">
 	<div class="ks-header-inner">
-		<a class="ks-brand-lockup" href={appPath(`/${locale}`)}>
+		<a class="ks-brand-lockup" href={appPath(`/${locale}`)} onclick={handleBrandClick}>
 			<img
 				class="ks-brand-logo"
 				src={staticAsset('brand/eye-of-horus.png')}
